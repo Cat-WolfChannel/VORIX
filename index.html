@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VØRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-900: #1a0a2e;
+      --purple-800: #2d1b4e;
+      --purple-700: #4a2c7a;
+      --purple-600: #6b3fa0;
+      --purple-500: #8b5cf6;
+      --purple-400: #a78bfa;
+      --purple-300: #c4b5fd;
+      --purple-200: #ddd6fe;
+      --purple-100: #ede9fe;
+      --accent: #c084fc;
+      --glow: rgba(139, 92, 246, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--purple-900);
+      color: var(--purple-100);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated background */
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(107, 63, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(74, 44, 122, 0.2) 0%, transparent 70%),
+        var(--purple-900);
+      z-index: -2;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--purple-400);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { transform: translateY(-100px) translateX(30px); opacity: 0.7; }
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(26, 10, 46, 0.7);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--purple-300), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px var(--glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--purple-200);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--purple-400);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple-100);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--purple-300);
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 900;
+      letter-spacing: 8px;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, var(--purple-300) 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 80px var(--glow);
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--purple-300);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    .btn {
+      padding: 1rem 2.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple-600), var(--purple-500));
+      color: white;
+      box-shadow: 0 4px 25px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 35px rgba(139, 92, 246, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--purple-200);
+      border: 1.5px solid rgba(139, 92, 246, 0.5);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: var(--purple-400);
+      transform: translateY(-3px);
+    }
+
+    /* Features */
+    .features {
+      padding: 6rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--purple-300), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: rgba(45, 27, 78, 0.5);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.2);
+      background: rgba(74, 44, 122, 0.4);
+    }
+
+    .feature-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--purple-600), var(--purple-500));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .feature-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+      color: var(--purple-100);
+      letter-spacing: 1px;
+    }
+
+    .feature-card p {
+      color: var(--purple-300);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* About */
+    .about {
+      padding: 6rem 5%;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about p {
+      color: var(--purple-300);
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      background: rgba(26, 10, 46, 0.8);
+    }
+
+    footer .logo {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    footer p {
+      color: var(--purple-400);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: 4px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="particles" id="particles"></div>
+
+  <nav>
+    <div class="logo">VØRIX</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-badge">✦ Willkommen bei VØRIX</div>
+    <h1>VØRIX</h1>
+    <p>Die Zukunft beginnt hier. Moderne Technologie, elegantes Design und unbegrenzte Möglichkeiten in einem violetten Universum.</p>
+    <div class="cta-buttons">
+      <a href="#features" class="btn btn-primary">Entdecken</a>
+      <a href="#about" class="btn btn-secondary">Mehr erfahren</a>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2 class="section-title">FEATURES</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Schnell & Modern</h3>
+        <p>Blitzschnelle Performance und ein Design, das mit der Zeit geht. VØRIX setzt neue Standards.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔮</div>
+        <h3>Innovativ</h3>
+        <p>Kreative Lösungen und zukunftsweisende Ideen. Wir denken außerhalb der Box.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💜</div>
+        <h3>Elegant</h3>
+        <p>Ein ästhetisches Erlebnis in lila Tönen – stilvoll, einzigartig und unvergesslich.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title">ÜBER VØRIX</h2>
+    <p>VØRIX ist mehr als nur ein Name – es ist eine Vision. In einem Universum aus tiefem Violett und leuchtenden Akzenten verbinden wir Technologie, Design und Kreativität zu etwas Außergewöhnlichem.</p>
+    <p>Willkommen in der Welt von VØRIX.</p>
+  </section>
+
+  <footer>
+    <div class="logo">VØRIX</div>
+    <p>© 2026 VØRIX. Alle Rechte vorbehalten.</p>
+  </footer>
+
+  <script>
+    // Create floating particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+      particle.style.width = (2 + Math.random() * 4) + 'px';
+      particle.style.height = particle.style.width;
+      particlesContainer.appendChild(particle);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
